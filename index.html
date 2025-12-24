@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa Học 9 - Level Anken | Thầy Lâm Saga</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- MathJax -->
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      chtml: {
+        scale: 1.1
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    </script>
+
+    <!-- Google Fonts: Fredoka One (Gamey) & Nunito (Readable) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        candy: {
+                            pink: '#ec407a',   // Main Primary
+                            darkPink: '#c2185b',
+                            blue: '#42a5f5',   // Info/Secondary
+                            purple: '#ab47bc', // Accent
+                            yellow: '#ffca28', // Highlights
+                            bg: '#f3e5f5',     // Light purple bg
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        game: ['Fredoka', 'cursive'],
+                    },
+                    boxShadow: {
+                        'candy': '0 6px 0 0 rgba(0, 0, 0, 0.15)',
+                        'candy-hover': '0 4px 0 0 rgba(0, 0, 0, 0.15)',
+                        'candy-active': '0 0px 0 0 rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Candy Theme */
+        body {
+            background-color: #fce4ec;
+            background-image: radial-gradient(#f8bbd0 15%, transparent 16%), radial-gradient(#f8bbd0 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Titles */
+        h1, h2, h3, .font-game {
+            font-family: 'Fredoka', cursive;
+        }
+
+        /* Candy Buttons */
+        .btn-candy {
+            transition: all 0.1s;
+            transform: translateY(0);
+        }
+        .btn-candy:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 0 rgba(0,0,0,0.15) !important;
+        }
+
+        /* Landing Page Transition */
+        #landing-page {
+            transition: transform 800ms cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 700ms ease-in-out;
+        }
+
+        /* Active Tab Styles - Candy Style */
+        .active-tab {
+            background-color: #ec407a;
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 0 0 #c2185b;
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab:not(.active-tab):hover {
+            color: #ec407a;
+            background-color: #fce4ec;
+            border-radius: 20px;
+        }
+
+        /* Active Mobile Tab Style */
+        .active-mobile-tab {
+            background-color: #f8bbd0; 
+            color: #880e4f; 
+            border-left: 6px solid #ec407a;
+            font-weight: 800;
+        }
+
+        /* Card Styling */
+        .candy-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            border: 4px solid white;
+            box-shadow: 0 8px 16px rgba(236, 64, 122, 0.15);
+        }
+
+        /* SVG Animations */
+        @keyframes jelly {
+            0%, 100% { transform: scale(1, 1); }
+            25% { transform: scale(0.9, 1.1); }
+            50% { transform: scale(1.1, 0.9); }
+            75% { transform: scale(0.95, 1.05); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-jelly {
+            animation: jelly 2s infinite;
+        }
+        
+        /* Iframe Responsive */
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            /* Tăng chiều cao cho mobile: 150% chiều rộng (dọc) */
+            padding-bottom: 150%; 
+        }
+
+        /* Điều chỉnh lại cho máy tính: 75% chiều rộng (ngang) */
+        @media (min-width: 768px) {
+            .iframe-container {
+                padding-bottom: 75%; 
+            }
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #f8bbd0;
+            border-radius: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="text-gray-700 antialiased relative selection:bg-candy-pink selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- 1. LANDING PAGE (Level Start Screen) -->
+    <!-- ========================================== -->
+    <div id="landing-page" class="fixed inset-0 z-50 bg-gradient-to-b from-candy-purple to-candy-pink flex flex-col items-center justify-center text-white p-6 overflow-hidden">
+        
+        <!-- Background floating candies -->
+        <i class="fas fa-candy-cane text-white opacity-20 text-6xl absolute top-10 left-10 animate-[spin_10s_linear_infinite]"></i>
+        <i class="fas fa-cookie text-white opacity-20 text-5xl absolute bottom-20 right-20 animate-[bounce_3s_infinite]"></i>
+        <i class="fas fa-ice-cream text-white opacity-20 text-7xl absolute top-1/3 right-10 animate-[pulse_4s_infinite]"></i>
+
+        <div class="text-center max-w-2xl relative z-10">
+            <div class="mb-6 inline-block bg-white p-4 rounded-full shadow-candy animate-jelly">
+                <i class="fas fa-flask text-6xl text-candy-pink"></i>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold font-game mb-2 text-white drop-shadow-lg tracking-wide">
+                CANDY CHEMISTRY
+            </h1>
+            <div class="bg-candy-yellow text-candy-pink px-6 py-2 rounded-full inline-block font-bold text-xl mb-8 shadow-candy transform -rotate-2">
+                Level 9: Vùng đất ANKEN
+            </div>
+            
+            <div class="bg-white/20 backdrop-blur-md rounded-3xl p-6 mb-10 border-4 border-white/40 max-w-lg mx-auto">
+                <p class="text-xl md:text-2xl font-game text-white mb-2">
+                    "Chào mừng đến với nhà máy kẹo phân tử! Hôm nay chúng ta sẽ 'nấu' món Anken siêu đặc biệt."
+                </p>
+                <p class="text-right font-bold text-candy-yellow drop-shadow-md">— Chef Lâm</p>
+            </div>
+
+            <button onclick="enterClassroom()" class="btn-candy group relative inline-flex items-center justify-center px-10 py-5 text-2xl font-bold text-white bg-candy-blue rounded-full shadow-candy hover:bg-blue-400 focus:outline-none">
+                <i class="fas fa-play mr-3"></i> BẮT ĐẦU CHƠI
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN APP CONTENT -->
+    <!-- ========================================== -->
+    <div id="main-app" class="min-h-screen flex flex-col hidden">
+        
+        <!-- HEADER & NAVIGATION -->
+        <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b-4 border-pink-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo/Title -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-candy-pink to-candy-purple rounded-2xl flex items-center justify-center text-white shadow-lg transform rotate-3">
+                            <i class="fas fa-atom text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-candy-pink font-game">Chef Lâm</h1>
+                            <p class="text-xs font-bold text-candy-purple bg-purple-100 px-2 py-0.5 rounded-full inline-block">Map: Anken ($C_n H_{2n}$)</p>
+                        </div>
+                    </div>
+
+                    <!-- Hamburger Button (Mobile Only) -->
+                    <button id="hamburger-button" onclick="toggleMobileMenu()" class="lg:hidden p-3 rounded-xl text-candy-pink hover:bg-pink-50 focus:outline-none shadow-sm border-2 border-pink-100">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+
+                    <!-- Desktop Navigation (Hidden on Mobile) -->
+                    <nav class="hidden lg:flex space-x-2 h-full items-center">
+                        <button onclick="switchTab('intro')" class="nav-tab active-tab px-5 py-3 text-sm font-bold transition-all" data-target="intro">
+                            <i class="fas fa-star mr-2"></i>Start
+                        </button>
+                        <button onclick="switchTab('tab1')" class="nav-tab px-5 py-3 text-sm font-bold text-gray-500 transition-all" data-target="tab1">
+                            1. Cấu tạo
+                        </button>
+                        <button onclick="switchTab('tab2')" class="nav-tab px-5 py-3 text-sm font-bold text-gray-500 transition-all" data-target="tab2">
+                            2. Phản ứng
+                        </button>
+                        <button onclick="switchTab('tab3')" class="nav-tab px-5 py-3 text-sm font-bold text-gray-500 transition-all" data-target="tab3">
+                            3. Ứng dụng
+                        </button>
+                        <button onclick="switchTab('quiz')" class="nav-tab px-5 py-3 text-sm font-bold text-gray-500 hover:text-candy-pink transition-all" data-target="quiz">
+                            <i class="fas fa-trophy mr-2"></i>Thử thách
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- MOBILE SIDEBAR MENU -->
+        <div id="mobile-menu" class="fixed inset-y-0 left-0 z-50 w-72 bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden border-r-4 border-pink-200">
+            <div class="p-6 border-b border-pink-100 flex justify-between items-center bg-pink-50">
+                <span class="font-bold text-xl text-candy-pink font-game">MENU LEVEL</span>
+                <button id="close-menu-button" onclick="toggleMobileMenu()" class="text-candy-pink hover:bg-pink-100 p-2 rounded-full transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col p-4 space-y-3">
+                <button onclick="switchTab('intro')" class="mobile-nav-item w-full text-left px-4 py-4 rounded-xl text-gray-600 hover:bg-pink-50 transition-all active-mobile-tab shadow-sm border border-transparent" data-target="intro">
+                    <i class="fas fa-star w-8 text-candy-yellow"></i> Giới Thiệu
+                </button>
+                <button onclick="switchTab('tab1')" class="mobile-nav-item w-full text-left px-4 py-4 rounded-xl text-gray-600 hover:bg-pink-50 transition-all shadow-sm border border-transparent" data-target="tab1">
+                    <span class="font-bold mr-2 w-8 inline-block text-center bg-pink-100 rounded-full text-candy-pink">1</span> Cấu tạo phân tử
+                </button>
+                <button onclick="switchTab('tab2')" class="mobile-nav-item w-full text-left px-4 py-4 rounded-xl text-gray-600 hover:bg-pink-50 transition-all shadow-sm border border-transparent" data-target="tab2">
+                    <span class="font-bold mr-2 w-8 inline-block text-center bg-pink-100 rounded-full text-candy-pink">2</span> Tính chất hóa học
+                </button>
+                <button onclick="switchTab('tab3')" class="mobile-nav-item w-full text-left px-4 py-4 rounded-xl text-gray-600 hover:bg-pink-50 transition-all shadow-sm border border-transparent" data-target="tab3">
+                    <span class="font-bold mr-2 w-8 inline-block text-center bg-pink-100 rounded-full text-candy-pink">3</span> Ứng dụng
+                </button>
+                <div class="border-t border-pink-100 my-2"></div>
+                <button onclick="switchTab('quiz')" class="mobile-nav-item w-full text-left px-4 py-4 rounded-xl text-white bg-candy-pink font-bold shadow-candy transition-all" data-target="quiz">
+                    <i class="fas fa-trophy w-8"></i> BOSS FIGHT (Kiểm tra)
+                </button>
+            </nav>
+        </div>
+        <div id="menu-overlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-candy-purple/30 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity opacity-0"></div>
+
+        <!-- CONTENT AREA -->
+        <main class="flex-grow py-8 px-4">
+            <div class="max-w-5xl mx-auto">
+                
+                <!-- TAB: INTRO -->
+                <section id="intro" class="tab-content block animate-fade-in">
+                    <div class="candy-card p-8 md:p-12 relative overflow-hidden">
+                        <!-- Decor blobs -->
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-candy-yellow rounded-full opacity-20 blur-2xl"></div>
+                        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-candy-blue rounded-full opacity-20 blur-2xl"></div>
+
+                        <div class="flex flex-col md:flex-row gap-8 items-center mb-8 relative z-10">
+                            <div>
+                                <h2 class="text-4xl font-bold text-candy-pink mb-4 font-game">Chào mừng đến với Bếp Hóa Học!</h2>
+                                <p class="text-gray-600 text-lg leading-relaxed font-medium">
+                                    Thầy Lâm đây! Hôm nay chúng ta sẽ khám phá loại "kẹo" mang tên <span class="text-candy-purple font-bold">Hidrocacbon không no</span>. 
+                                    <br><br>
+                                    Hãy tưởng tượng Anken giống như những viên kẹo dẻo đôi. Chúng nắm tay nhau bằng <span class="bg-candy-pink text-white px-2 py-0.5 rounded-lg">hai liên kết</span> (liên kết đôi), rất bền chặt nhưng cũng sẵn sàng "buông một tay" để bắt lấy những nguyên tử khác và tạo ra hương vị mới!
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-6 border-2 border-pink-100 shadow-inner">
+                            <h3 class="font-bold text-candy-darkPink mb-4 text-xl font-game"><i class="fas fa-scroll mr-2"></i>Nhiệm vụ Level này:</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-center bg-white p-3 rounded-xl shadow-sm">
+                                    <div class="w-8 h-8 rounded-full bg-green-400 flex items-center justify-center text-white mr-3 font-bold"><i class="fas fa-check"></i></div>
+                                    <span class="font-bold text-gray-700">Giải mã công thức kẹo (Cấu tạo).</span>
+                                </li>
+                                <li class="flex items-center bg-white p-3 rounded-xl shadow-sm">
+                                    <div class="w-8 h-8 rounded-full bg-green-400 flex items-center justify-center text-white mr-3 font-bold"><i class="fas fa-check"></i></div>
+                                    <span class="font-bold text-gray-700">Thử thách pha chế (Phản ứng cộng Brom).</span>
+                                </li>
+                                <li class="flex items-center bg-white p-3 rounded-xl shadow-sm">
+                                    <div class="w-8 h-8 rounded-full bg-green-400 flex items-center justify-center text-white mr-3 font-bold"><i class="fas fa-check"></i></div>
+                                    <span class="font-bold text-gray-700">Chế tạo vật phẩm (Ứng dụng PE).</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-10 text-center">
+                             <button onclick="switchTab('tab1')" class="btn-candy bg-candy-pink text-white font-bold py-4 px-10 rounded-full shadow-candy text-xl">
+                                Vào Bếp Ngay <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 1: Cấu tạo -->
+                <section id="tab1" class="tab-content hidden animate-fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Lý thuyết -->
+                        <div class="candy-card p-6 border-l-8 border-l-candy-blue">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-candy-blue text-white p-2 rounded-lg mr-3 shadow-md"><i class="fas fa-puzzle-piece"></i></div>
+                                <h2 class="text-2xl font-bold text-gray-700 font-game">1. Công thức kẹo</h2>
+                            </div>
+                            
+                            <p class="mb-4 font-medium">Anken là loại kẹo mạch hở, đặc biệt vì có một <span class="text-candy-pink font-bold">liên kết đôi C=C</span>.</p>
+                            
+                            <div class="bg-blue-50 p-6 rounded-2xl mb-6 border-2 border-blue-100 text-center shadow-inner">
+                                <p class="font-bold text-candy-blue mb-2 text-sm uppercase">Công thức chung</p>
+                                <p class="text-3xl text-indigo-600 font-black font-game tracking-wider">
+                                    $$C_nH_{2n}$$
+                                </p>
+                                <p class="text-xs text-gray-500 mt-2 font-bold bg-white inline-block px-2 py-1 rounded-full border border-gray-200">Điều kiện: $n \ge 2$</p>
+                            </div>
+                            
+                            <div class="bg-pink-50 p-4 rounded-xl border border-pink-200">
+                                <p class="text-sm font-bold text-candy-darkPink">
+                                    <i class="fas fa-comment-dots mr-1"></i> Bí mật Chef Lâm:
+                                </p>
+                                <p class="text-sm text-gray-700 mt-1 italic">
+                                    "Liên kết đôi gồm 1 liên kết $\sigma$ (bền như kẹo cứng) và 1 liên kết $\pi$ (yếu như kẹo mềm). Kẹo mềm rất dễ tan chảy khi gặp chất khác!"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Mô phỏng SVG -->
+                        <div class="candy-card p-6 flex flex-col items-center justify-center bg-gradient-to-br from-white to-gray-50">
+                            <h3 class="text-lg font-bold text-gray-400 mb-6 uppercase tracking-wider font-game">Mô hình Etilen ($C_2H_4$)</h3>
+                            <!-- SVG Animation -->
+                            <svg width="300" height="200" viewBox="0 0 300 200" class="animate-jelly cursor-pointer">
+                                <defs>
+                                    <radialGradient id="gradCarbon" cx="30%" cy="30%" r="70%">
+                                        <stop offset="0%" style="stop-color:#ba68c8;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#7b1fa2;stop-opacity:1" />
+                                    </radialGradient>
+                                    <radialGradient id="gradHydro" cx="30%" cy="30%" r="70%">
+                                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#cfd8dc;stop-opacity:1" />
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Bonds -->
+                                <line x1="110" y1="100" x2="70" y2="60" stroke="#b0bec5" stroke-width="8" stroke-linecap="round"/>
+                                <line x1="110" y1="100" x2="70" y2="140" stroke="#b0bec5" stroke-width="8" stroke-linecap="round"/>
+                                <line x1="190" y1="100" x2="230" y2="60" stroke="#b0bec5" stroke-width="8" stroke-linecap="round"/>
+                                <line x1="190" y1="100" x2="230" y2="140" stroke="#b0bec5" stroke-width="8" stroke-linecap="round"/>
+
+                                <!-- Double Bond (Candy Sticks) -->
+                                <line x1="130" y1="90" x2="170" y2="90" stroke="#ba68c8" stroke-width="10" stroke-linecap="round" />
+                                <line x1="130" y1="110" x2="170" y2="110" stroke="#ec407a" stroke-width="10" stroke-linecap="round">
+                                    <animate attributeName="stroke-width" values="10;12;10" dur="1s" repeatCount="indefinite" />
+                                </line>
+
+                                <!-- Carbon Atoms (Purple Candies) -->
+                                <circle cx="110" cy="100" r="28" fill="url(#gradCarbon)" stroke="#4a148c" stroke-width="2"/>
+                                <text x="110" y="108" font-family="Fredoka" font-size="20" fill="white" text-anchor="middle" font-weight="bold">C</text>
+                                
+                                <circle cx="190" cy="100" r="28" fill="url(#gradCarbon)" stroke="#4a148c" stroke-width="2"/>
+                                <text x="190" y="108" font-family="Fredoka" font-size="20" fill="white" text-anchor="middle" font-weight="bold">C</text>
+
+                                <!-- Hydro Atoms (White Marshmallows) -->
+                                <circle cx="70" cy="60" r="18" fill="url(#gradHydro)" stroke="#90a4ae" stroke-width="1"/>
+                                <text x="70" y="65" font-family="Fredoka" font-size="12" fill="#546e7a" text-anchor="middle" font-weight="bold">H</text>
+
+                                <circle cx="70" cy="140" r="18" fill="url(#gradHydro)" stroke="#90a4ae" stroke-width="1"/>
+                                <text x="70" y="145" font-family="Fredoka" font-size="12" fill="#546e7a" text-anchor="middle" font-weight="bold">H</text>
+
+                                <circle cx="230" cy="60" r="18" fill="url(#gradHydro)" stroke="#90a4ae" stroke-width="1"/>
+                                <text x="230" y="65" font-family="Fredoka" font-size="12" fill="#546e7a" text-anchor="middle" font-weight="bold">H</text>
+
+                                <circle cx="230" cy="140" r="18" fill="url(#gradHydro)" stroke="#90a4ae" stroke-width="1"/>
+                                <text x="230" y="145" font-family="Fredoka" font-size="12" fill="#546e7a" text-anchor="middle" font-weight="bold">H</text>
+                            </svg>
+                            <p class="mt-4 text-sm font-bold text-candy-pink bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
+                                <span class="w-3 h-3 inline-block bg-pink-500 rounded-full mr-1"></span> Liên kết $\pi$ (kẹo mềm)
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: Tính chất -->
+                <section id="tab2" class="tab-content hidden animate-fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Lý thuyết -->
+                        <div class="candy-card p-6 border-l-8 border-l-candy-yellow">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-candy-yellow text-white p-2 rounded-lg mr-3 shadow-md"><i class="fas fa-fire"></i></div>
+                                <h2 class="text-2xl font-bold text-gray-700 font-game">2. Phản ứng hóa học</h2>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="font-bold text-lg text-candy-pink mb-2"><i class="fas fa-burn mr-1"></i> a. Nướng kẹo (Phản ứng cháy)</h3>
+                                <p class="text-gray-600 mb-2 text-sm">Cháy sáng, tỏa nhiều nhiệt (năng lượng).</p>
+                                <div class="bg-orange-50 p-2 rounded-lg border border-orange-100 font-mono text-xs overflow-x-auto text-orange-800">
+                                    $$C_nH_{2n} + \frac{3n}{2}O_2 \xrightarrow{t^o} nCO_2 + nH_2O$$
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="font-bold text-lg text-candy-blue mb-2"><i class="fas fa-fill-drip mr-1"></i> b. Trộn sốt Brom (Phản ứng cộng)</h3>
+                                <p class="text-gray-600 mb-2 text-sm">Đây là tuyệt chiêu nhận biết Anken! Làm mất màu nước Brom (màu cam $\to$ không màu).</p>
+                                <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 font-mono text-center text-blue-900 shadow-inner">
+                                    $$CH_2=CH_2 + Br_2 \rightarrow Br-CH_2-CH_2-Br$$
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mô phỏng SVG: Phản ứng cộng -->
+                        <div class="candy-card p-6 flex flex-col items-center">
+                            <h3 class="text-lg font-bold text-gray-400 mb-4 uppercase tracking-wider font-game">Thí nghiệm pha chế</h3>
+                            
+                            <svg width="320" height="200" viewBox="0 0 320 200" id="reaction-svg">
+                                <!-- Jar -->
+                                <path d="M60,40 L60,180 Q60,200 80,200 L240,200 Q260,200 260,180 L260,40" fill="none" stroke="#cfd8dc" stroke-width="4" stroke-linecap="round"/>
+                                <ellipse cx="160" cy="40" rx="100" ry="10" fill="none" stroke="#cfd8dc" stroke-width="4"/>
+                                
+                                <!-- Solution Liquid -->
+                                <path id="liquid" d="M70,100 L70,180 Q70,190 80,190 L240,190 Q250,190 250,180 L250,100 Z" fill="#ff9800" opacity="0.8">
+                                    <animate attributeName="d" values="M70,105 L70,180 Q70,190 80,190 L240,190 Q250,190 250,180 L250,105 Q160,95 70,105; M70,100 L70,180 Q70,190 80,190 L240,190 Q250,190 250,180 L250,100 Q160,110 70,100; M70,105 L70,180 Q70,190 80,190 L240,190 Q250,190 250,180 L250,105 Q160,95 70,105" dur="3s" repeatCount="indefinite" />
+                                </path>
+                                <text x="160" y="160" text-anchor="middle" font-family="Fredoka" font-size="14" fill="white" font-weight="bold" id="solution-text" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3)">Sốt Brom (Cam)</text>
+
+                                <!-- Molecules (Initially Hidden or Floating) -->
+                                <g id="ethylene-group" transform="translate(100, 60)">
+                                    <circle cx="0" cy="0" r="15" fill="#ab47bc" stroke="white" stroke-width="2"/>
+                                    <circle cx="40" cy="0" r="15" fill="#ab47bc" stroke="white" stroke-width="2"/>
+                                    <line x1="0" y1="0" x2="40" y2="0" stroke="white" stroke-width="6" stroke-dasharray="4,2"/>
+                                </g>
+
+                                <g id="bromine-group" transform="translate(220, 60)">
+                                    <circle cx="0" cy="0" r="12" fill="#ff9800" stroke="white" stroke-width="2"/>
+                                    <circle cx="24" cy="0" r="12" fill="#ff9800" stroke="white" stroke-width="2"/>
+                                </g>
+                            </svg>
+                            
+                            <button id="btn-react" onclick="playReaction()" class="btn-candy mt-6 bg-candy-yellow text-candy-pink font-bold py-3 px-8 rounded-full shadow-candy flex items-center border-2 border-white">
+                                <i class="fas fa-flask mr-2"></i> Bắt đầu pha chế
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: Ứng dụng -->
+                <section id="tab3" class="tab-content hidden animate-fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Lý thuyết -->
+                        <div class="candy-card p-6 border-l-8 border-l-candy-purple">
+                            <div class="flex items-center mb-6">
+                                <div class="bg-candy-purple text-white p-2 rounded-lg mr-3 shadow-md"><i class="fas fa-magic"></i></div>
+                                <h2 class="text-2xl font-bold text-gray-700 font-game">3. Ứng dụng thần kỳ</h2>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 gap-4">
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center hover:shadow-md transition-shadow">
+                                    <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-candy-pink text-xl mr-4">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Nhựa PE (Polyetilen)</h4>
+                                        <p class="text-xs text-gray-500">Làm túi đựng kẹo, màng bọc...</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center hover:shadow-md transition-shadow">
+                                    <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center text-candy-yellow text-xl mr-4">
+                                        <i class="fas fa-lemon"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Làm chín trái cây</h4>
+                                        <p class="text-xs text-gray-500">Etilen giúp quả chín ngọt.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 bg-purple-50 p-4 rounded-xl border border-purple-200">
+                                <h4 class="font-bold text-sm text-candy-purple mb-2">Combo Chuỗi (Phản ứng trùng hợp):</h4>
+                                <p class="text-xs text-gray-600 mb-2">Kết hợp nhiều phân tử nhỏ thành một chuỗi kẹo khổng lồ.</p>
+                                <p class="font-mono text-xs text-center bg-white p-2 rounded-lg border border-purple-100">
+                                    $$nCH_2=CH_2 \xrightarrow{t^o, p, xt} (-CH_2-CH_2-)_n$$
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Mô phỏng SVG: Trùng hợp -->
+                        <div class="candy-card p-6 flex flex-col items-center justify-center bg-gradient-to-t from-gray-50 to-white">
+                            <h3 class="text-lg font-bold text-gray-400 mb-6 uppercase tracking-wider font-game">Xâu chuỗi hạt</h3>
+                            
+                            <svg width="300" height="150" viewBox="0 0 300 150">
+                                <!-- Monomers (Candy Balls) -->
+                                <g id="monomers">
+                                    <circle cx="50" cy="75" r="18" fill="#ec407a" stroke="white" stroke-width="2">
+                                        <animate attributeName="cx" values="50;100;130" dur="2s" repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="1;0;0" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                     <circle cx="150" cy="75" r="18" fill="#ec407a" stroke="white" stroke-width="2">
+                                        <animate attributeName="cx" values="150;150;130" dur="2s" repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="1;0;0" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                    <circle cx="250" cy="75" r="18" fill="#ec407a" stroke="white" stroke-width="2">
+                                        <animate attributeName="cx" values="250;200;170" dur="2s" repeatCount="indefinite" />
+                                        <animate attributeName="opacity" values="1;0;0" dur="2s" repeatCount="indefinite" />
+                                    </circle>
+                                </g>
+
+                                <!-- Polymer Chain (Appears) -->
+                                <g id="polymer-chain" opacity="0">
+                                    <!-- String -->
+                                    <line x1="20" y1="75" x2="280" y2="75" stroke="#880e4f" stroke-width="6" stroke-linecap="round" />
+                                    <!-- Beads -->
+                                    <circle cx="50" cy="75" r="14" fill="#ec407a" stroke="white" stroke-width="2"/>
+                                    <circle cx="90" cy="75" r="14" fill="#ab47bc" stroke="white" stroke-width="2"/>
+                                    <circle cx="130" cy="75" r="14" fill="#ec407a" stroke="white" stroke-width="2"/>
+                                    <circle cx="170" cy="75" r="14" fill="#ab47bc" stroke="white" stroke-width="2"/>
+                                    <circle cx="210" cy="75" r="14" fill="#ec407a" stroke="white" stroke-width="2"/>
+                                    <circle cx="250" cy="75" r="14" fill="#ab47bc" stroke="white" stroke-width="2"/>
+                                    
+                                    <animate attributeName="opacity" values="0;0;1;1;0" dur="2s" repeatCount="indefinite" />
+                                </g>
+                            </svg>
+                            <p class="text-center text-xs font-bold text-candy-purple mt-4 bg-purple-50 px-4 py-2 rounded-lg">Polymer (Nhựa)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: QUIZ -->
+                <section id="quiz" class="tab-content hidden animate-fade-in">
+                    <div class="candy-card p-6 border-4 border-candy-pink bg-pink-50">
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                            <div class="flex items-center gap-3 mb-4 md:mb-0">
+                                <div class="bg-candy-pink text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl animate-bounce shadow-candy">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-800 font-game">Boss Fight!</h2>
+                                    <p class="text-sm text-candy-darkPink font-bold">Chứng minh kỹ năng hóa học của bạn</p>
+                                </div>
+                            </div>
+                            <span class="bg-white border-2 border-candy-pink text-candy-pink text-sm font-bold px-4 py-2 rounded-full shadow-sm">
+                                <i class="fas fa-clock mr-1"></i> Time: Unlimited
+                            </span>
+                        </div>
+                        
+                        <!-- IFRAME CONTAINER -->
+                        <div class="iframe-container w-full bg-white rounded-2xl shadow-inner border-4 border-white">
+                            <iframe src="test.html" title="Bài kiểm tra Anken"></iframe>
+                        </div>
+
+                        <!-- REMOVED RESTART BUTTON HERE -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC -->
+    <!-- ========================================== -->
+    <script>
+        // 1. LANDING PAGE TRANSITION
+        function enterClassroom() {
+            const landing = document.getElementById('landing-page');
+            const mainApp = document.getElementById('main-app');
+            
+            // Animation out (Slide Up like a game curtain)
+            landing.style.transform = "translateY(-100%)";
+            
+            // Show main app
+            mainApp.classList.remove('hidden');
+            
+            // Cleanup
+            setTimeout(() => {
+                landing.style.display = 'none';
+            }, 800);
+        }
+
+        // 2. TAB SWITCHING LOGIC
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            const targetContent = document.getElementById(tabId);
+            if(targetContent) {
+                targetContent.classList.remove('hidden');
+            }
+
+            // Desktop
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                if (tab.getAttribute('data-target') === tabId) {
+                    tab.classList.add('active-tab');
+                    tab.classList.remove('text-gray-500');
+                } else {
+                    tab.classList.remove('active-tab');
+                    tab.classList.add('text-gray-500');
+                }
+            });
+
+            // Mobile
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                if (item.getAttribute('data-target') === tabId) {
+                    item.classList.add('active-mobile-tab');
+                    item.classList.remove('text-gray-600');
+                } else {
+                    item.classList.remove('active-mobile-tab');
+                    item.classList.add('text-gray-600');
+                }
+            });
+
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('-translate-x-full')) {
+                toggleMobileMenu();
+            }
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // 3. MOBILE MENU TOGGLE
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('menu-overlay');
+            const isClosed = menu.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                menu.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                menu.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // 4. SVG ANIMATION LOGIC
+        function playReaction() {
+            const btn = document.getElementById('btn-react');
+            const liquid = document.getElementById('liquid');
+            const text = document.getElementById('solution-text');
+            const eth = document.getElementById('ethylene-group');
+            const br = document.getElementById('bromine-group');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Đang khuấy...';
+            btn.classList.add('opacity-75');
+
+            // 1. Drop molecules into jar
+            eth.style.transition = 'transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+            br.style.transition = 'transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+            
+            eth.style.transform = 'translate(100px, 120px)'; // Fall down
+            br.style.transform = 'translate(220px, 120px)'; // Fall down
+
+            setTimeout(() => {
+                // 2. Mix (Move together)
+                eth.style.transition = 'transform 1s ease-in-out';
+                br.style.transition = 'transform 1s ease-in-out';
+                eth.style.transform = 'translate(150px, 140px)';
+                br.style.transform = 'translate(170px, 140px)';
+
+                // 3. Color change
+                setTimeout(() => {
+                    liquid.setAttribute('fill', '#e0f7fa'); // Clear/Light Blue
+                    liquid.setAttribute('opacity', '0.4');
+                    text.textContent = "Không màu (Đã phản ứng)";
+                    text.setAttribute('fill', '#00bcd4');
+                    
+                    // Molecules "react" (fade out or merge)
+                    eth.style.opacity = '0';
+                    br.style.opacity = '0';
+
+                    // Button Reset
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-75');
+                    btn.innerHTML = '<i class="fas fa-redo mr-2"></i> Pha chế lại';
+                    btn.setAttribute('onclick', 'resetReaction()');
+                }, 1000);
+            }, 800);
+        }
+
+        function resetReaction() {
+            const btn = document.getElementById('btn-react');
+            const liquid = document.getElementById('liquid');
+            const text = document.getElementById('solution-text');
+            const eth = document.getElementById('ethylene-group');
+            const br = document.getElementById('bromine-group');
+
+            // Reset positions
+            eth.style.transition = 'none';
+            br.style.transition = 'none';
+            eth.style.transform = 'translate(100px, 60px)';
+            br.style.transform = 'translate(220px, 60px)';
+            eth.style.opacity = '1';
+            br.style.opacity = '1';
+
+            // Reset Liquid
+            liquid.setAttribute('fill', '#ff9800');
+            liquid.setAttribute('opacity', '0.8');
+            text.textContent = "Sốt Brom (Cam)";
+            text.setAttribute('fill', 'white');
+
+            btn.innerHTML = '<i class="fas fa-flask mr-2"></i> Bắt đầu pha chế';
+            btn.setAttribute('onclick', 'playReaction()');
+        }
+
+    </script>
+</body>
+</html>
